@@ -124,41 +124,13 @@ Optional (improves ML accuracy):
 - `Festival`
 - `Area`
 
-If no file is uploaded, the app auto-generates rich sample data.
-
 ---
 
-## ☁️ Deploy to Streamlit Cloud
+## ☁️ Live Demo
 
-1. Push this folder to a GitHub repo
-2. Go to [share.streamlit.io](https://share.streamlit.io)
-3. Connect repo → select `app.py`
-4. Done ✅
+🔗 https://supplyiq--supply-chain-demand-forecasting-system-dwet6gh59oq5d.streamlit.app/
 
-For the AI assistant to work on Streamlit Cloud, add your Anthropic API key:
-- Go to **App Settings → Secrets**
-- Add: `ANTHROPIC_API_KEY = "sk-ant-..."`
-- Update `backend/ai_chat.py` to use `st.secrets["ANTHROPIC_API_KEY"]` in the Authorization header
 
 ---
-
-## 🔧 What Was Fixed vs Previous Version
-
-| Issue | Fix |
-|-------|-----|
-| `daily_avg × 7` forecast | Replaced with XGBoost (R² ~0.7 on sample data) |
-| Hardcoded `inventory.set_current_stock(28)` | Dynamic `InventoryManager` from live data |
-| `admin/admin123` plaintext | Role-based system (admin/manager/viewer) |
-| Static festival dataframe | 17 festivals with real demand impact percentages |
-| `.md` download only | PDF + Excel + Markdown export |
-| No anomaly detection | Isolation Forest with adjustable sensitivity |
-| No basket analysis | Association rules (mlxtend + fallback) |
-| No AI assistant | Claude API chat with data context |
-| Single industry | 5 configurable industry profiles |
-
----
-
-## 📄 License
-MIT — free to use, modify, and deploy commercially.
 
 Built with ❤️ using Streamlit · scikit-learn · Plotly · Claude API
